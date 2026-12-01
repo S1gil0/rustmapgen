@@ -17,6 +17,11 @@ mod that steers its generator. They load on any server like a map from a map edi
 it to run on its own. Every wipe there, about twenty a week, has run on one of its maps: made ahead,
 checked and load-tested as described below, put to the players' vote, and served.
 
+**Website and videos.** [rustmapgen.com](https://rustmapgen.com) has a guided install for Windows
+and Linux, free maps made with RustMapGen to download or fly over in 3D, and two videos:
+[install it and make your first map](https://www.youtube.com/watch?v=ts6P_1j9JqQ) and
+[fly over your map in 3D](https://www.youtube.com/watch?v=4UkPNL8TdVY).
+
 ## What you need
 
 - A 64-bit PC with **Linux** (x86-64) or **Windows 10/11**.

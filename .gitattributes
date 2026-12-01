@@ -8,3 +8,4 @@
 *.npz binary
 # Never in a release: the release script names what must not be published.
 /scripts/ export-ignore
+/CLAUDE.md export-ignore

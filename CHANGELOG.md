@@ -3,6 +3,15 @@
 What is new in each release of RustMapGen, newest first. **Updates → What is new** in the panel
 opens this page.
 
+## 0.2.4 · 2026-12-01
+
+- **Maps for the forced wipe of 3 December:** the authors have checked the maps of the coming update
+  on Steam's release branch (build 27034405), so **New Map → Game** offers **Next update** until the
+  update is out, and **What changes** opens once with what changes in the maps. On the command line:
+  `--game next`. See [Maps for the next update](README.md#maps-for-the-next-update).
+- The branch can still change before the update. If a later build changes the maps, a correction
+  follows, and maps made before it say so.
+
 ## 0.2.3 · 2026-11-06
 
 - **The game updates again after the forced wipe.** Once the update of 5 November was out, Steam no
