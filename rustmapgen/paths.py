@@ -31,6 +31,8 @@ DEFAULT_SETTINGS = {
     # A panel opened to the network answers requests to this computer's addresses and names only.
     # More names it may be reached by (a name of your own network's DNS, say) go here.
     'panel_hosts': [],
+    # rust-worldgen-rs's worldgen program: maps it can make exactly are made by it, not the game (worldgen.py).
+    'worldgen': '',
 }
 
 

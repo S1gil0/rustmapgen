@@ -19,7 +19,7 @@ import shutil
 import time
 import uuid
 
-from . import library, paths, recipe as recipes, runner, staging
+from . import library, paths, recipe as recipes, runner, staging, worldgen
 from .mapfile import TEMPLATE_RECORDS, TEMPLATE_WORLD, MapFile
 
 PROGRESS = r'^(Generating|Loading|\[RustMapGen\])|Process|Monument|Rail|Road'
@@ -88,10 +88,15 @@ def generate(recipe_path, seed=None, size=None, note='', say=print):
             for stale in glob.glob(os.path.join(identity, f'proceduralmap.{size}.{seed}.*')):
                 os.unlink(stale)
             _write_json(os.path.join(identity, 'world.json'), world)
-            state, seconds, facts = runner.run(job, ['+server.level', 'Procedural Map', '+server.seed', str(seed),
-                                                     '+server.worldsize', str(size), '+world.configfile', 'world.json'], PROGRESS, say)
-            made = None
-            if state == 'done':
+            # rust-worldgen-rs makes the map when it can make it exactly; else the game does (worldgen.py).
+            made = worldgen.make(job, os.path.join(identity, 'world.json'), seed, size, say)
+            if made:
+                made, seconds = made
+                state, facts = 'done', {'made_by': 'worldgen'}
+            else:
+                state, seconds, facts = runner.run(job, ['+server.level', 'Procedural Map', '+server.seed', str(seed),
+                                                         '+server.worldsize', str(size), '+world.configfile', 'world.json'], PROGRESS, say)
+            if state == 'done' and not made:
                 report = runner.read_json(os.path.join(job, 'report.json')) or {}
                 file = os.path.basename(str(report.get('file') or '').replace('\\', '/'))
                 if report.get('size') == size and report.get('seed') == seed and file.startswith(f'proceduralmap.{size}.{seed}.') and file.endswith('.map'):
