@@ -361,6 +361,18 @@ Optional, in `data/settings.json`:
 | `timeout_minutes` | 45 | a map that takes longer is stopped |
 | `isolate_network` | true | Linux: run the game with no network at all, where the system allows it |
 | `game_port` | 28715 | ports the generator's game uses on 127.0.0.1 |
+| `worldgen` | `""` | path to [rust-worldgen-rs](https://github.com/Hexay/rust-worldgen-rs)'s `worldgen`: see below |
+
+### Faster maps with rust-worldgen-rs
+
+[rust-worldgen-rs](https://github.com/Hexay/rust-worldgen-rs) is the game's map generator rebuilt
+outside the game. For the game build it supports, its map is the one the game would make, in well
+under a minute. Name its `worldgen` program in `worldgen` and RustMapGen uses it for every map it
+can make exactly: the game's own settings, monuments wanted or blocked, step counts and distances,
+the rail and road rings. A recipe with a monument in the middle or a shaped land (land share,
+heights, shallows) is still made by the game, and so is every map when `worldgen doctor` says the
+installed game build is not one it supports. A map worldgen made says `"made_by": "worldgen"` in its
+`run.json`.
 
 `RUSTMAPGEN_GAME` and `RUSTMAPGEN_DATA` move the game and the data to other folders (the game to an
 empty folder of its own).
